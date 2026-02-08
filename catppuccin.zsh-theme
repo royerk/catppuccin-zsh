@@ -27,7 +27,10 @@ then
   PROMPT+="%F{${catppuccin_mauve}}%T%  "
 fi
 
-PROMPT+="%F{${catppuccin_pink}}%n%  "
+if [ "$CATPPUCCIN_SHOW_USER" = true ]; then
+  PROMPT+="%F{${catppuccin_pink}}%n%  "
+fi
+
 PROMPT+="%F{${catppuccin_blue}}%c%{$reset_color%}"
 PROMPT+=' $(git_prompt_info)'
 
